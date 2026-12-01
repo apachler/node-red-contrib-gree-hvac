@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "description": "Node-RED user dir for the Gree HVAC simulator stack",
   "dependencies": {
-    "@flowfuse/node-red-dashboard": "1.33.0"
+    "@flowfuse/node-red-dashboard": "1.37.0"
   }
 }
