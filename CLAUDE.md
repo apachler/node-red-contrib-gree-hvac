@@ -51,7 +51,7 @@ Single test: `node --test --test-name-pattern="<regex>" test/gree-hvac-node.test
 
 ## Conventions
 
-- Node 22 LTS for development (`.nvmrc`, CI, docker images). Published runtime supports Node 20+ (`engines.node`), Node-RED 3+; CI runs the tests on 20/22/24.
+- Node 22 LTS for development (`.nvmrc`, CI, docker images). Published runtime supports Node 20+ (`engines.node`), Node-RED 3+; CI runs the tests on Node 20.20.2 (Venus OS's version, so the Cerbo GX runtime is tested exactly), 22 and 24; the release job runs Node 26, which semantic-release 26 requires.
 - Tests: `node --test` (no jest/mocha), beside what they cover.
 - Style: ESLint + Prettier. Single quotes, 4-space JS, 2-space JSON/YAML; `.prettierignore` skips CHANGELOG and the lockfile.
 - Git hooks (`.githooks/`, installed by `prepare`): **commit-msg** enforces a Conventional-Commit subject (merge/revert/fixup pass through), **pre-push** runs `eslint --fix`. Both honor `GREE_SKIP_LINT=1`.
