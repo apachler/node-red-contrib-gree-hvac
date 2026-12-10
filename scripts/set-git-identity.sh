@@ -1,14 +1,16 @@
 #!/bin/sh
 # SessionStart hook (.claude/settings.json), run for everyone who uses Claude
 # Code in a clone of this repo, so it must not touch a contributor's setup.
-# Both steps apply only when origin is exactly the maintainer's repo.
+# Both steps apply only when origin is exactly the maintainer's repo, on
+# GitHub or behind the git proxy of Claude Code on the web.
 cd "$(dirname "$0")/.." || exit 1
 
 case "$(git remote get-url origin 2>/dev/null)" in
     *github.com[/:]apachler/node-red-contrib-gree-hvac | \
     *github.com[/:]apachler/node-red-contrib-gree-hvac/ | \
     *github.com[/:]apachler/node-red-contrib-gree-hvac.git | \
-    *github.com:[0-9]*/apachler/node-red-contrib-gree-hvac.git) ;;
+    *github.com:[0-9]*/apachler/node-red-contrib-gree-hvac.git | \
+    http://*@127.0.0.1:[0-9]*/git/apachler/node-red-contrib-gree-hvac) ;;
     *) exit 0 ;;
 esac
 
