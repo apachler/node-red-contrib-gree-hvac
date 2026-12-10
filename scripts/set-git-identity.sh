@@ -1,17 +1,22 @@
 #!/bin/sh
 # SessionStart hook (.claude/settings.json), run for everyone who uses Claude
 # Code in a clone of this repo, so it must not touch a contributor's setup.
-# Both steps apply only when origin is the maintainer's repo.
+# Both steps apply only when origin is exactly the maintainer's repo.
 cd "$(dirname "$0")/.." || exit 1
 
 case "$(git remote get-url origin 2>/dev/null)" in
-    *apachler/node-red-contrib-gree-hvac*) ;;
+    *github.com[/:]apachler/node-red-contrib-gree-hvac | \
+    *github.com[/:]apachler/node-red-contrib-gree-hvac/ | \
+    *github.com[/:]apachler/node-red-contrib-gree-hvac.git | \
+    *github.com:[0-9]*/apachler/node-red-contrib-gree-hvac.git) ;;
     *) exit 0 ;;
 esac
 
 # Fresh cloud sessions (Claude Code on the web) start without any git
 # identity: attribute their commits to the repository owner. A clone with an
-# identity of its own (repo-local or global) is left alone.
+# identity of its own (repo-local or global) is left alone, because a
+# contributor's direct clone has this same origin URL; the owner's machines
+# pick the personal identity per remote in their own git config.
 if [ -z "$(git config user.email)" ]; then
     git config user.name "Andreas Pachler"
     git config user.email "apachler@paan-systems.com"
