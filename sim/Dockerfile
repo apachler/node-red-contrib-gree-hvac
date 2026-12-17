@@ -1,7 +1,7 @@
 # Pinned to an immutable digest for bit-for-bit reproducible builds; the
 # Dependabot docker ecosystem keeps the digest current. The tag is retained
 # alongside the digest for human readability.
-FROM node:26.13-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:26.14-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb
 
 # Pick up Alpine security patches (zlib, musl, ...) released after the base
 # image was built, as the Node-RED dev image does.
