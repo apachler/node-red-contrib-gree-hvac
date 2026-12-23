@@ -1,17 +1,14 @@
 # Pinned to an immutable digest for reproducible builds (Dependabot docker
 # ecosystem keeps it current). Sim/dev image only — never shipped to users.
-FROM nodered/node-red:5.0.10-24@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d
+FROM nodered/node-red:5.0.12-24@sha256:00fffe22270e5d7428240f1ba249dcb5ef7559e2744ffe0878d6d5eb94d032c8
 
-# Node-RED 5.0.9 pins exact versions with fixed HIGH CVEs in its own tree
-# (/usr/src/node-red): body-parser 1.20.8 (CVE-2026-111181), multer 2.4.0
-# (CVE-2026-113872), follow-redirects 1.16.1 (CVE-2026-116689) and npm
-# 11.21.1, whose bundled undici 6.29.0 has CVE-2026-109383/-109869/-87018.
-# Override them until a nodered/node-red release picks the fixes up, then
-# drop this step. Runs as the base image's node-red user so the tree keeps
-# its ownership.
+# Node-RED 5.0.12 pulls in cheerio 1.2.0, which depends on parse5 7
+# (CVE-2026-133245, fixed only in 8.1.1). cheerio works with parse5 8.
+# Override it until a nodered/node-red release picks the fix up, then drop
+# this step. Runs as the base image's node-red user so the tree keeps its
+# ownership.
 WORKDIR /usr/src/node-red
-RUN npm pkg set overrides.body-parser='~1.20.9' overrides.multer='^2.5.0' \
-        overrides.follow-redirects='^1.16.2' overrides.npm='^11.21.2' \
+RUN npm pkg set overrides.parse5='^8.1.1' \
     && npm install --omit=dev --no-audit --no-fund \
     && npm cache clean --force \
     && rm -rf "$(npm config get cache)/_logs"
@@ -42,10 +39,8 @@ RUN npm install --omit=dev --no-audit --no-fund && npm cache clean --force \
 # nodemon is used by the dev override (docker-compose.dev.yml) to restart
 # Node-RED when files in the bind-mounted contrib package change. Harmless
 # in non-dev mode — it sits unused.
-# npm itself is upgraded too: the base image's global npm bundles
-# vulnerable undici/brace-expansion that Trivy flags. Range, not a pin:
-# Dependabot does not track RUN lines, so each rebuild takes the latest 11.x.
-RUN npm install -g --no-audit --no-fund npm@11 nodemon@3 && npm cache clean --force \
+# Range, not a pin: Dependabot does not track RUN lines.
+RUN npm install -g --no-audit --no-fund nodemon@3 && npm cache clean --force \
     && rm -rf "$(npm config get cache)/_logs"
 
 WORKDIR /data
@@ -57,6 +52,11 @@ COPY --chown=node-red:node-red docker/nodered/package.json ./package.json
 RUN npm install --omit=dev --no-audit --no-fund --no-package-lock /opt/contrib \
     && npm cache clean --force \
     && rm -rf "$(npm config get cache)/_logs"
+
+# The global npm is only needed for the installs above. Remove it: every npm
+# release so far bundles a vulnerable tar 7.x. Node-RED's palette manager runs
+# its own npm from /usr/src/node-red/node_modules.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 COPY --chown=node-red:node-red docker/nodered/settings.js ./settings.js
 

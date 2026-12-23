@@ -1,0 +1,107 @@
+# Known findings in the Node-RED dev image (never shipped to users) that have no
+# compatible fix. Used by the gates in e2e.yml and overrides.yml; the code
+# scanning report still lists them. Each entry covers one path and expires, so
+# the nightly gate fails again if the finding is still there. Then check for a
+# fix before extending the date.
+vulnerabilities:
+  # domutils 3.2.2, used by cheerio 1.2.0 (Node-RED's HTML node). Fixed only in
+  # 4.1.0, which cheerio 1.2.0 does not work with.
+  - id: CVE-2026-145164
+    paths:
+      - usr/src/node-red/node_modules/domutils/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-145165
+    paths:
+      - usr/src/node-red/node_modules/domutils/package.json
+    expired_at: 2027-01-31
+
+  # tar 7.5.22, bundled by Node-RED's own npm. Fixed only in tar 8, which npm
+  # does not work with; npm 11.21.3 and 12.2.3 still bundle tar 7.
+  - id: CVE-2026-140118
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140119
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140229
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140230
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140231
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140234
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140235
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140236
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140238
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140239
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140240
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140241
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140242
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140244
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140245
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140246
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140247
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140248
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140249
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140250
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140251
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31
+  - id: CVE-2026-140252
+    paths:
+      - usr/src/node-red/node_modules/npm/node_modules/tar/package.json
+    expired_at: 2027-01-31

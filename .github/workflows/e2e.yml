@@ -150,6 +150,7 @@ jobs:
         with:
           image-ref: gree-hvac-nodered:dev
           format: table
+          trivyignores: .trivyignore.yaml
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: "1"
