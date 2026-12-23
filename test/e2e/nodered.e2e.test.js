@@ -62,6 +62,20 @@ test('the dashboard example is deployed and Dashboard 2.0 serves its page', asyn
     assert.match(page.body, /<html/i);
 });
 
+test('the palette manager can install a node', async () => {
+    // Needs the npm registry. Guards the ownership of /data in the image:
+    // Node-RED runs unprivileged and must be able to write there.
+    const r = await postJson(`${NR}/nodes`, {
+        module: 'node-red-node-random',
+        version: '0.4.1',
+    });
+    assert.equal(r.status, 200, r.body);
+    const mod = JSON.parse(r.body);
+    assert.equal(mod.name, 'node-red-node-random');
+    assert.ok(mod.nodes.length > 0, 'no node sets registered');
+    for (const set of mod.nodes) assert.ok(!set.err, set.err);
+});
+
 test('sim state can be forced via its HTTP API', async () => {
     // Force the AC into a known state via the sim's /api/set, then read it back.
     const upd = await postJson(`${SIM}/api/set`, {

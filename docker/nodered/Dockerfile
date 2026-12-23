@@ -48,10 +48,15 @@ WORKDIR /data
 # Install the local node-red-contrib-gree-hvac package by path, plus the
 # dependencies listed in docker/nodered/package.json: Dashboard 2.0
 # (@flowfuse/node-red-dashboard, pinned) for the dashboard-thermostat example.
+# Installed as node-red, and without the npm cache the root steps above left in
+# /data, so that the palette manager can write there at runtime.
+RUN rm -rf /data/.npm
+USER node-red
 COPY --chown=node-red:node-red docker/nodered/package.json ./package.json
 RUN npm install --omit=dev --no-audit --no-fund --no-package-lock /opt/contrib \
     && npm cache clean --force \
     && rm -rf "$(npm config get cache)/_logs"
+USER root
 
 # The global npm is only needed for the installs above. Remove it: every npm
 # release so far bundles a vulnerable tar 7.x. Node-RED's palette manager runs
