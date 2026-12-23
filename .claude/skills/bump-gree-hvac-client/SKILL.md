@@ -104,5 +104,5 @@ left `package.json` free of Playwright.
 Conventional-Commit title — it becomes the squash commit and drives the release:
 `feat: …` when users get new features (minor), `fix: …` for a fix-only bump
 (patch). The body lists the client release, what each surface gained, behaviour
-changes, and the test results. Auto-merge is disabled: merge only when the user
-asks and the required checks are green; semantic-release then tags and publishes.
+changes, and the test results. Merge the PR yourself once the required checks
+are green; semantic-release then tags and publishes.
