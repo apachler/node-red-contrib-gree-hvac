@@ -7,18 +7,16 @@ FROM node:26.14-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cb
 # image was built, as the Node-RED dev image does.
 RUN apk upgrade --no-cache
 
-# The base image's global npm bundles vulnerable undici/brace-expansion that
-# Trivy flags; the sim never uses npm at runtime, but upgrade it anyway.
-# Range, not a pin: Dependabot does not track RUN lines.
-RUN npm install -g --no-audit --no-fund npm@11 && npm cache clean --force \
-    && rm -rf "$(npm config get cache)/_logs"
-
 WORKDIR /app
 
 COPY package.json ./
 
 # Sim has no third-party deps yet; this keeps the layer cacheable if we add some.
 RUN if [ -f package-lock.json ]; then npm ci --omit=dev && npm cache clean --force; fi
+
+# The sim never uses npm at runtime. Remove the base image's copy, which
+# bundles vulnerable packages (tar 7.x) that Trivy flags.
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 COPY src ./src
 COPY public ./public
